@@ -1,0 +1,85 @@
+{
+  "exceptions": {
+    "whole_threshold_hours": {
+      "message": "Runtime threshold must be a whole number of hours between {min} and {max}."
+    },
+    "whole_unlogged_hours": {
+      "message": "Unlogged hours must be a whole number between {min} and {max}."
+    },
+    "out_of_range_whole_number": {
+      "message": "Value must be a whole number between {min} and {max}."
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Filter Runtime",
+        "description": "Select the Home Assistant climate entity for your ecobee (typically from the HomeKit Device integration).",
+        "data": {
+          "climate_entity": "Climate entity"
+        }
+      }
+    },
+    "error": {
+      "discord_required": "Enter a Discord webhook URL or disable Discord alerts.",
+      "notify_required": "Choose a notify service or disable Home Assistant notifications."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Filter Runtime alerts",
+        "data": {
+          "discord_enabled": "Send Discord alerts",
+          "discord_webhook_url": "Discord webhook URL",
+          "ha_notify_enabled": "Send Home Assistant notify alerts",
+          "notify_service": "Notify service",
+          "reminder_hours": "Repeat threshold alert every (hours)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "runtime_hours": {
+        "name": "Runtime since filter installed",
+        "state_attributes": {
+          "unlogged_runtime_hours": { "name": "Unlogged hours on this filter" }
+        }
+      },
+      "percent_used": { "name": "Percent of threshold" },
+      "filter_installed_at": { "name": "Filter installed at" },
+      "history_covers_install": { "name": "Blower history complete" },
+      "fan_state": { "name": "Current fan state" }
+    },
+    "button": {
+      "set_filter_installed_now": { "name": "Set filter installed to now" },
+      "send_test_alert": { "name": "Send test alert" }
+    },
+    "datetime": {
+      "filter_installed_at": { "name": "Filter installed at" }
+    },
+    "number": {
+      "threshold_hours": { "name": "Runtime threshold" },
+      "post_heat_overrun_minutes": { "name": "Post-heat overrun" },
+      "unlogged_runtime_hours": { "name": "Unlogged hours on this filter" },
+      "heads_up_percent": { "name": "Heads-up at percent of threshold" }
+    },
+    "switch": {
+      "heads_up_enabled": { "name": "Heads-up alert" }
+    }
+  },
+  "services": {
+    "import_from_database": {
+      "name": "Import from tray app database",
+      "description": "Import filter install time, blower run log, and any unlogged total from filter_runtime.db.",
+      "fields": {
+        "path": { "name": "Database path", "description": "Path to filter_runtime.db on the HA host." }
+      }
+    },
+    "send_test_alert": {
+      "name": "Send test alert",
+      "description": "Send a test notification to every enabled alert channel."
+    }
+  }
+}

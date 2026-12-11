@@ -1,0 +1,51 @@
+# Lovelace example — standard cards only. Replace entity IDs with yours
+# (Settings → Devices → Filter Runtime → copy entity IDs).
+# Filter installed at is on its own full-width row so the HA datetime
+# more-info dialog has more horizontal room when opened from this view.
+
+title: Furnace filter
+views:
+  - title: Filter
+    path: filter
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: entities
+            title: Filter install time
+            entities:
+              - entity: datetime.furnace_filter_runtime_filter_installed_at
+                name: Filter installed at
+          - type: entities
+            title: Filter runtime
+            entities:
+              - entity: sensor.furnace_filter_runtime_runtime_since_filter_installed
+                name: Hours since filter installed
+              - entity: sensor.furnace_filter_runtime_percent_of_threshold
+                name: Percent of threshold
+              - entity: number.furnace_filter_runtime_unlogged_hours_on_this_filter
+                name: Unlogged hours on this filter
+              - entity: sensor.furnace_filter_runtime_blower_history_complete
+                name: History covers install time
+              - entity: sensor.furnace_filter_runtime_current_fan_state
+                name: Current activity
+              - entity: switch.furnace_filter_runtime_heads_up_alert
+                name: Heads-up alert
+              - entity: number.furnace_filter_runtime_heads_up_at_percent_of_threshold
+                name: Heads-up at % of threshold
+              - entity: number.furnace_filter_runtime_runtime_threshold
+                name: Threshold (hours)
+              - entity: number.furnace_filter_runtime_post_heat_overrun
+                name: Post-heat overrun (min)
+              - entity: button.furnace_filter_runtime_set_filter_installed_to_now
+                name: New filter installed now
+              - entity: button.furnace_filter_runtime_send_test_alert
+                name: Send test alert
+      - type: gauge
+        entity: sensor.furnace_filter_runtime_percent_of_threshold
+        name: Filter life used
+        min: 0
+        max: 100
+        severity:
+          green: 0
+          yellow: 75
+          red: 90

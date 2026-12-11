@@ -1,0 +1,18 @@
+import_from_database:
+  name: Import from tray app database
+  description: One-time import of accumulated runtime and last change date from filter_runtime.db.
+  fields:
+    path:
+      name: Database path
+      description: Full path to filter_runtime.db on the Home Assistant host.
+      required: true
+      example: /config/filter_runtime.db
+      selector:
+        text:
+
+send_test_alert:
+  name: Send test alert
+  description: >-
+    Immediately send a clearly labeled test notification to every enabled alert
+    channel (Discord webhook and configured notify service). Failures are logged
+    and shown as a persistent notification.

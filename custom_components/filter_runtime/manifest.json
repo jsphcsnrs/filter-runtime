@@ -1,0 +1,13 @@
+{
+  "domain": "filter_runtime",
+  "name": "Filter Runtime",
+  "codeowners": ["@jsphcsnrs"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/jsphcsnrs/filter-runtime",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jsphcsnrs/filter-runtime/issues",
+  "requirements": [],
+  "version": "0.2.1"
+}
