@@ -61,7 +61,7 @@ async def test_async_post_discord(hass) -> None:
 
     assert captured["url"] == "https://example.com/hook"
     assert captured["kwargs"]["headers"]["User-Agent"] == USER_AGENT
-    assert "ha-filter-runtime" in USER_AGENT
+    assert USER_AGENT.split()[0] == "filter-runtime/0.2.1"
     assert captured["kwargs"]["headers"]["Content-Type"] == "application/json"
     body = json.loads(captured["kwargs"]["data"].decode())
     assert body["embeds"][0]["title"] == "Hi"

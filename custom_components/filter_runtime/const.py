@@ -37,5 +37,5 @@ HVAC_ACTIONS_BLOWING = frozenset({"heating", "cooling", "fan", "drying", "defros
 HVAC_ACTION_HEATING = "heating"
 
 USER_AGENT = (
-    "ha-filter-runtime/0.2.1 (+https://github.com/jsphcsnrs/filter-runtime)"
+    "filter-runtime/0.2.1 (+https://github.com/jsphcsnrs/filter-runtime)"
 )

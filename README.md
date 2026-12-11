@@ -2,8 +2,6 @@
 
 HACS-compatible custom integration that tracks **furnace filter blower runtime** from an existing Home Assistant `climate` entity (ecobee via the built-in **HomeKit Device** integration). It replaces the Windows tray app in the legacy runtime monitor.
 
-See [issue #1](https://github.com/jsphcsnrs/filter-runtime/issues/1) for the product spec.
-
 ## What it does
 
 - Counts hours while the fan is actively blowing (`hvac_action` = heating, cooling, fan, etc.).

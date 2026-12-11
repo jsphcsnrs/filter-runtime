@@ -5,6 +5,7 @@ on:
     branches: [main, "cursor/**"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -37,4 +38,11 @@ jobs:
           test -f custom_components/filter_runtime/manifest.json
           python3 -c "import json; h=json.load(open('hacs.json')); assert h.get('name')"
 
-  # Official hacs/action only validates public repos. Re-enable when this repo is public.
+  hacs:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: HACS validation
+        uses: hacs/action@main
+        with:
+          category: integration
